@@ -28,7 +28,7 @@ export interface HeroHighlight {
 
 export const HERO_HIGHLIGHTS: HeroHighlight[] = [
   {
-    value: '~287',
+    value: '288',
     description: 'Total views across Product & Perspective blog posts',
   },
   {
