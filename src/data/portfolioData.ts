@@ -16,8 +16,8 @@ export const EXTERNAL_LINKS = {
   github: 'https://github.com/harshikagahlot',
   productBlog: 'https://productandperspective.blogspot.com/',
   devCommunity: 'https://dev.to/harshika_gahlot_06a853c7e',
-  // Paste your Google Drive resume link here once ready (e.g. 'https://drive.google.com/...')
-  resumeUrl: '',
+  // Resume image served from public/assets/aistudio
+  resumeUrl: '/assets/aistudio/Harshika_Gahlot_Resume__1___1__afa3b465.png',
 };
 
 export interface HeroHighlight {
@@ -28,292 +28,343 @@ export interface HeroHighlight {
 
 export const HERO_HIGHLIGHTS: HeroHighlight[] = [
   {
-    value: '288',
+    value: '291+',
     description: 'Total views across Product & Perspective blog posts',
   },
   {
-    value: '200',
+    value: '400+',
+    description: 'Total views across DEV Community articles',
+  },
+  {
+    value: '200+',
     description: 'Views on Mindspace logo exploration (DEV Community)',
   },
   {
-    value: '50+',
-    description: 'Views on AI automation experiment (DEV Community)',
-  },
-  {
-    value: 'Most viewed',
-    description: 'boAt vs Noise vs Boult on Product & Perspective',
-    compactValue: true,
+    value: '53+',
+    description: 'Views on boAt vs Noise vs Boult on Product & Perspective',
   },
 ];
 
-export const SPOTIFY_PROBLEM_STATEMENT =
-  "Finding music that matches a specific mood isn't always easy when users don't know what to search for.";
+export const SPOTIFY_CASE_TITLE = 'Spotify · AI-Assisted Music Discovery';
 
-export const SPOTIFY_SUPPORTING_TEXT =
-  "This is an independent product study based on three exploratory interviews and my own exploration of Spotify, YouTube Music and Apple Music. I wanted to understand why finding music for a particular mood can sometimes feel difficult, especially when you don't have a specific song or artist in mind.";
+export const SPOTIFY_LEAD_STATEMENT =
+  'What started as a discovery problem became a lesson in knowing when not to build.';
+
+export const SPOTIFY_INTRO_PARAGRAPHS = [
+  'I explored how people discover music for a particular mood through user interviews and competitive research across Spotify, YouTube Music, and Apple Music.',
+  'The project moved from identifying a discovery problem to forming a hypothesis, designing an experience, building a prototype, and testing it with users.',
+];
 
 export const SPOTIFY_HYPOTHESIS =
-  'An optional AI music discovery assistant where listeners can describe what they want to hear in their own words, get song suggestions, and refine them through follow-up prompts.';
+  'An AI-assisted music discovery experience where listeners could describe what they wanted to hear, receive personalised song recommendations, and refine them through follow-up prompts.';
+
+export const SPOTIFY_UNEXPECTED_TURN =
+  'What began as an attempt to improve music discovery eventually raised a much bigger question: were we creating something meaningfully different from what already existed?';
 
 export const SPOTIFY_PRIMARY_METRIC =
   'Percentage of assistant sessions in which at least one recommended song is played.';
+
+export const SPOTIFY_PROJECT_LINKS = [
+  {
+    label: 'Live Prototype',
+    url: 'https://ai-music-discovery-teal.vercel.app/',
+  },
+  {
+    label: 'Figma Design',
+    url: 'https://www.figma.com/design/IZGcDoc7lBcr0IierPPUgo/Spotify-%E2%80%94-Music-Discovery-Prototypetled?node-id=0-1&p=f&t=mkmGclVLQPR5dFLL-0',
+  },
+];
+
+export interface SpotifyCardComparisonTable {
+  leftHeader: string;
+  rightHeader: string;
+  rows: { left: string; right: string }[];
+}
+
+export interface SpotifyCardNumberedItem {
+  label: string;
+  text: string;
+}
 
 export interface SpotifyCardSection {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  comparisonTable?: SpotifyCardComparisonTable;
+  numberedItems?: SpotifyCardNumberedItem[];
+  trailingParagraphs?: string[];
+  emphasisCallout?: string;
 }
 
 export interface SpotifyCardDetail {
   id: string;
   number: string;
+  stageLabel: string;
   title: string;
   shortDescription: string;
   tone: 'pale' | 'light' | 'softPurple' | 'plum';
   sections: SpotifyCardSection[];
   notionNote: string;
   notionUrl?: string;
+  notionLinkLabel?: string;
+  resourceLinks?: { label: string; url: string }[];
 }
 
 export const SPOTIFY_CASE_CARDS: SpotifyCardDetail[] = [
   {
     id: 'user-research',
     number: '01',
+    stageLabel: 'EXPLORE',
     title: 'What does music discovery look like for different listeners?',
     shortDescription:
-      'I spoke to three people to understand their listening habits, how they discover music, and what they expect from the platforms they use.',
+      'Understanding how people find music, what frustrates them, and what they expect from their platforms.',
     tone: 'pale',
     sections: [
       {
-        heading: 'What I wanted to understand',
+        heading: 'WHAT HAPPENED',
         paragraphs: [
-          "How do people find music when they have a particular mood in mind but don't know exactly what to search for?",
+          "The project started with a personal observation: discovering music on Spotify wasn't always as effortless as I wanted it to be. I often found myself relying more on Search and Library than the Home page, which made me curious about how other listeners discovered music.",
         ],
       },
       {
-        heading: 'What I heard and noticed',
-        bullets: [
-          "One participant liked YouTube Music's visible mood categories, playlists and similar-vibe suggestions.",
-          "Another participant was more concerned about Spotify's subscription cost and advertisements than music discovery.",
-          "One participant noticed that Spotify's homepage often showed familiar playlists and usually went back to playlists they already knew.",
+        heading: 'WHY IT MATTERED',
+        paragraphs: [
+          'My personal experience was a starting point, not proof of a universal problem. I needed to understand whether other listeners experienced similar friction or approached music discovery differently.',
         ],
       },
       {
-        heading: 'What I took away',
+        heading: 'WHAT WE TOOK FORWARD',
         paragraphs: [
-          "I realised that music discovery doesn't mean the same thing to everyone. Mood-based discovery seemed interesting to some listeners, but it wasn't everyone's main concern.",
-        ],
-      },
-      {
-        heading: 'A limitation I want to be clear about',
-        paragraphs: [
-          'Three interviews are not enough to say that this is a problem for all Spotify users. These conversations helped me explore the idea, not prove it.',
+          'I began exploring different discovery habits, user expectations, and the ways people find music that matches a particular mood.',
         ],
       },
     ],
     notionNote: 'Detailed research and Notion documentation in progress.',
+    notionUrl: 'https://app.notion.com/p/42d94bf2358281c0b663f894ac269194',
+    notionLinkLabel: 'Explore the detailed research →',
   },
   {
     id: 'understanding-problem',
     number: '02',
-    title: 'From observations to a problem worth exploring',
+    stageLabel: 'DEFINE',
+    title: 'Was there a problem worth solving, or was it just my experience?',
     shortDescription:
-      'It started with something I experienced myself: knowing what kind of music I wanted, but not knowing how to search for it.',
+      'Turning personal observations and interview findings into a problem worth exploring.',
     tone: 'pale',
     sections: [
       {
-        heading: 'Where the idea came from',
-        bullets: [
-          'Sometimes I know the mood or feeling I want from music, but I struggle to turn that feeling into a search query.',
-          'When I spoke to my sister about it, I found that she could relate to the experience too.',
-          "I also came across YouTube Music's AI discovery feature, which made me curious about whether this kind of interaction could help.",
-        ],
-      },
-      {
-        heading: 'The problem I wanted to explore',
+        heading: 'WHAT HAPPENED',
         paragraphs: [
-          '"Finding music that matches a specific mood isn\'t always easy when users don\'t know what to search for."',
+          'Through user conversations and competitive research, I explored how people discovered music and what they expected from platforms. I looked at Spotify, YouTube Music, and Apple Music, observing differences in mood-based discovery, playlists, mixes, and search behaviour.',
         ],
       },
       {
-        heading: 'Questions that came to my mind',
-        bullets: [
-          'What if people could simply describe the kind of music they have in mind?',
-          'Could they explain a combination of moods instead of selecting one fixed category?',
-          'Could AI make this part of music discovery easier?',
-        ],
-      },
-      {
-        heading: "What I haven't established yet",
+        heading: 'WHY IT MATTERED',
         paragraphs: [
-          'My own experience and informal conversations gave me a starting point. I still need more research to understand how common this problem is and how much it affects listeners.',
+          "The findings showed that listeners have different discovery habits. The opportunity wasn't necessarily to replace Search or Library, but to explore whether discovering music for a particular mood could feel more intuitive.",
+        ],
+      },
+      {
+        heading: 'WHAT WE TOOK FORWARD',
+        paragraphs: [
+          'I framed the problem around music discovery and formed a hypothesis: an AI-assisted experience where listeners could describe what they wanted to hear, receive personalised recommendations, and refine them through follow-up prompts.',
         ],
       },
     ],
     notionNote: 'Detailed research and Notion documentation in progress.',
+    notionUrl: 'https://app.notion.com/p/42d94bf2358281a6bee3e83273b5dcfe',
+    notionLinkLabel: 'Explore the problem framing →',
   },
   {
     id: 'competitive-investigation',
     number: '03',
-    title: 'What do other music platforms do differently?',
+    stageLabel: 'BUILD',
+    title: 'Could AI make music discovery feel more personal?',
     shortDescription:
-      'I looked at Spotify, YouTube Music and Apple Music to see how they approach music discovery. I also tried some of their features myself.',
+      'Exploring the hypothesis through product flows, interface design, and a working prototype.',
     tone: 'light',
+    resourceLinks: [
+      {
+        label: 'View Figma Design ↗',
+        url: 'https://www.figma.com/design/IZGcDoc7lBcr0IierPPUgo/Spotify-%E2%80%94-Music-Discovery-Prototypetled?node-id=0-1&p=f&t=mkmGclVLQPR5dFLL-0',
+      },
+      {
+        label: 'Try Live Prototype ↗',
+        url: 'https://ai-music-discovery-teal.vercel.app/',
+      },
+    ],
     sections: [
       {
-        heading: 'Spotify',
-        bullets: [
-          'I noticed that similar playlists often appeared on my homepage.',
-          'Personally, I found myself using Search and Library more often.',
-        ],
-      },
-      {
-        heading: 'YouTube Music',
-        bullets: [
-          'I explored its mood categories, playlists and similar-vibe suggestions.',
-          'I tried its AI music prompt feature more than once.',
-          'I found that it could understand the mood I described and suggest songs that matched it.',
-          "But there was something I didn't expect: many of the suggested songs were already familiar to me or songs I had heard before.",
-          'Its follow-up suggestions also gave me ways to explore related moods, genres and artists.',
-        ],
-      },
-      {
-        heading: 'Apple Music',
-        bullets: [
-          'I tried searching for relaxing music and explored peaceful music, beats and spa stations.',
-          "The initial results weren't quite what I had in mind.",
-        ],
-      },
-      {
-        heading: 'What I started thinking about',
+        heading: 'WHAT HAPPENED',
         paragraphs: [
-          'I realised that matching the mood is only one part of music discovery. The recommendations also need to give listeners something they actually want to discover.',
-          'The YouTube Music experiment made me think about the difference between getting the mood right and helping someone find something new.',
+          'I translated the hypothesis into a guided product flow: Discover, Preferences, Recommendations, Refine, Updated Recommendations, and Now Playing. I designed the experience in Figma and developed a functional AI-assisted prototype using Google AI Studio.',
+        ],
+      },
+      {
+        heading: 'WHY IT MATTERED',
+        paragraphs: [
+          'The idea was no longer just a concept. Having an interactive prototype allowed people to experience the proposed journey and gave me something tangible to test.',
+        ],
+      },
+      {
+        heading: 'WHAT WE TOOK FORWARD',
+        paragraphs: [
+          'I prepared the Figma design and working prototype for user testing. The prototype explored the discovery experience but did not support actual music playback.',
         ],
       },
     ],
     notionNote: 'Detailed research and Notion documentation in progress.',
+    notionUrl: 'https://app.notion.com/p/42d94bf235828116a2d3d863ae878dc8',
+    notionLinkLabel: 'Explore the product design →',
   },
   {
     id: 'opportunity-definition',
     number: '04',
-    title: 'Helping listeners find the words for the music they want',
+    stageLabel: 'TEST',
+    title: 'Would people actually want to use this?',
     shortDescription:
-      'I wanted to explore whether people could describe the music they imagined instead of having to know what to type into a traditional search bar.',
+      'Putting the prototype in front of users and collecting reactions, friction points, and suggestions.',
     tone: 'softPurple',
     sections: [
       {
-        heading: 'The main opportunity I saw',
-        bullets: [
-          'Let listeners describe the mood, energy and feeling they want in everyday language.',
-          'Make it easier to search without knowing a song name, artist or genre.',
-          'Give people a useful starting point even when their musical intention is difficult to put into words.',
-        ],
-      },
-      {
-        heading: 'Something else I noticed',
+        heading: 'WHAT HAPPENED',
         paragraphs: [
-          'There could also be an opportunity to help listeners explore beyond songs and playlists they already know.',
+          'I shared the prototype with users and collected feedback on the interaction, recommendations, and interface. Suggestions included more direct mood and genre choices, a smaller initial set of song recommendations, better visual hierarchy, and further exploration of similar artists.',
         ],
       },
       {
-        heading: 'What I decided to focus on',
+        heading: 'WHY IT MATTERED',
         paragraphs: [
-          'I wanted to focus on helping people describe what they want to hear and get relevant recommendations. Discovering unfamiliar songs would be an additional benefit, rather than the main problem I was trying to solve.',
+          "The feedback revealed that the experience needed more flexibility and a clearer interface. More importantly, a participant raised an unexpected question about Spotify's existing AI features.",
         ],
       },
       {
-        heading: 'Questions I still have',
-        bullets: [
-          'Would people actually find this easier than regular search?',
-          'Would the suggestions feel personal and relevant?',
-          "Would this add enough value beyond Spotify's existing discovery features?",
+        heading: 'WHAT WE TOOK FORWARD',
+        paragraphs: [
+          "Instead of focusing only on interface improvements, I decided to revisit Spotify's existing capabilities and examine whether our product proposition offered a meaningful difference.",
         ],
       },
     ],
     notionNote: 'Detailed research and Notion documentation in progress.',
+    notionUrl: 'https://app.notion.com/p/42d94bf235828159bfd7d2d164bd7abd',
+    notionLinkLabel: 'Explore the testing and findings →',
   },
   {
     id: 'solution-thinking',
     number: '05',
-    title: 'Why I chose a conversational AI experience',
+    stageLabel: 'REASSESS',
+    title: "Wait. Doesn't Spotify already do this?",
     shortDescription:
-      'I wanted people to describe the music they had in mind in their own words, rather than selecting from fixed mood categories.',
+      "A tester's observation led to a deeper look at Spotify's existing AI discovery features and our competitive position.",
     tone: 'softPurple',
     sections: [
       {
-        heading: 'Why I leaned towards a conversational experience',
+        heading: 'WHAT HAPPENED',
         paragraphs: [
-          'I think music preferences can be a combination of different things. Someone might want something calm, a little romantic, but still with a beat. Choosing just one mood might not capture what they mean.',
+          "That observation led me to investigate Spotify's AI Playlist, AI DJ, and other AI-powered music discovery capabilities more closely. The research revealed considerable overlap between Spotify's direction and the broad idea behind our proposed experience.",
         ],
       },
       {
-        heading: 'What I imagined',
-        bullets: [
-          'A place to describe the music in natural language.',
-          'Song recommendations based on that description.',
-          'Short explanations of why a song might fit.',
-          'Follow-up suggestions to change or refine the results.',
+        heading: 'WHY IT MATTERED',
+        paragraphs: [
+          "Natural-language prompts, personalised music discovery, and recommendation refinement were already part of Spotify's product landscape. Our original proposition needed a stronger reason to exist separately.",
         ],
       },
       {
-        heading: 'The direction I chose',
+        heading: 'WHAT WE TOOK FORWARD',
         paragraphs: [
-          'I chose conversational AI because it seemed like a flexible way for people to express combinations of musical preferences and refine them through follow-up prompts.',
-        ],
-      },
-      {
-        heading: 'Something I would like to explore further',
-        paragraphs: [
-          "I went directly towards the AI idea because of the flexibility I wanted. I haven't properly compared it with simpler alternatives such as combined mood tags or filters. I would like to investigate that before assuming AI is the best approach.",
+          "I compared the proposed experience with Spotify's existing capabilities and examined whether there were meaningful differences worth exploring before committing to further development.",
         ],
       },
     ],
     notionNote: 'Detailed research and Notion documentation in progress.',
+    notionUrl: 'https://app.notion.com/p/42d94bf2358281cb8587e9ebc3de31fd',
+    notionLinkLabel: 'Explore the competitive analysis →',
   },
   {
     id: 'prototype-evaluation',
     number: '06',
-    title: 'From concept to an experience worth testing',
+    stageLabel: 'DECIDE',
+    title: 'So… should we even build this?',
     shortDescription:
-      'The next step is to turn the idea into a small interactive experience and see how people respond to it.',
+      'Reassessing the differentiation and deciding to pause rather than force a product direction without enough evidence.',
     tone: 'plum',
     sections: [
       {
-        heading: 'What I want to build',
-        bullets: [
-          'A conversational music discovery feature within a Spotify-inspired experience.',
-          'A prompt where listeners can describe the music they want.',
-          'Song suggestions with short explanations.',
-          'Follow-up prompts to refine the recommendations.',
-        ],
-      },
-      {
-        heading: 'What I want to find out',
-        bullets: [
-          'Does the experience understand what someone is trying to describe?',
-          'Does the listener find at least one song they actually want to play?',
-          'Can they easily refine the recommendations?',
-          'Does this feel easier than searching in the usual way?',
-        ],
-      },
-      {
-        heading: 'How I would measure it',
+        heading: 'WHAT HAPPENED',
         paragraphs: [
-          'My proposed primary metric is the percentage of assistant sessions in which at least one recommended song is played.',
-          'I would also look at saves, refinements and user feedback. Over time, I would want to understand whether people return to use the feature.',
+          "After reassessing the competitive landscape, I decided to pause further development. The broad product proposition overlapped with existing Spotify capabilities, and I didn't have enough evidence to establish a meaningful competitive advantage.",
         ],
       },
       {
-        heading: "Things I don't want to overlook",
-        bullets: [
-          'The AI might understand the words but miss the feeling.',
-          'Recommendations might match the mood but still be too familiar.',
-          'Response time, AI costs and inconsistent results could affect the experience.',
+        heading: 'WHY IT MATTERED',
+        paragraphs: [
+          "Continuing to build without a clear reason for users to choose this experience would not have been a sound product decision. However, pausing the project did not mean every aspect of the proposed experience was identical to Spotify's.",
         ],
+      },
+      {
+        heading: 'WHAT WE TOOK FORWARD',
+        paragraphs: [
+          'I identified potential directions worth investigating further: more explicit preference control, a structured discovery journey, and a focused set of initial recommendations. These remained hypotheses, not validated competitive advantages.',
+        ],
+      },
+      {
+        heading: 'WHAT WAS DIFFERENT?',
+        paragraphs: [
+          "Our proposed experience and Spotify's existing capabilities had some overlap, but there were also aspects of the proposed experience worth examining.",
+        ],
+        comparisonTable: {
+          leftHeader: 'Our proposed experience',
+          rightHeader: "Spotify's existing capabilities",
+          rows: [
+            {
+              left: 'A guided discovery flow beginning with user preferences',
+              right: 'AI Playlist uses natural-language prompts to create personalised playlists',
+            },
+            {
+              left: 'An explicit preferences step before recommendations',
+              right: "Spotify's AI features support personalised music discovery through prompts and listening context",
+            },
+            {
+              left: 'A refinement flow to adjust recommendations',
+              right: 'AI Playlist supports refining playlist results',
+            },
+            {
+              left: 'A focused sequence of recommendations and further exploration',
+              right: 'Spotify offers multiple AI-powered discovery experiences, including AI DJ',
+            },
+          ],
+        },
+      },
+      {
+        heading: 'WHAT MIGHT HAVE BEEN DIFFERENT?',
+        numberedItems: [
+          {
+            label: 'More explicit preference control:',
+            text: 'letting listeners confirm their mood and preferences through a guided step before recommendations.',
+          },
+          {
+            label: 'A more structured discovery journey:',
+            text: 'moving through preferences, recommendations, refinement, and further exploration rather than treating discovery as a single prompt.',
+          },
+          {
+            label: 'A focused recommendation experience:',
+            text: 'exploring a smaller initial set of songs before expanding into similar artists or music.',
+          },
+        ],
+        trailingParagraphs: [
+          'These were potential experience differences, not proven competitive advantages. Some were also ideas suggested during prototype feedback, rather than fully implemented or validated features.',
+        ],
+      },
+      {
+        heading: 'THE FINAL TAKEAWAY',
+        emphasisCallout:
+          "We didn't prove that the idea couldn't work. We realised we hadn't yet proved why it needed to exist separately.",
       },
     ],
     notionNote: 'Further explanation and an interactive prototype are currently in progress.',
+    notionUrl: 'https://app.notion.com/p/42d94bf23582818f95d7f01c6c8ebf25',
+    notionLinkLabel: 'Explore the final decision →',
   },
 ];
 
@@ -326,6 +377,11 @@ export interface FeaturedArticle {
   url: string;
 }
 
+export interface CardStat {
+  value: string;
+  label: string;
+}
+
 export interface CuriosityItem {
   id: string;
   category: CuriosityCategory;
@@ -333,6 +389,7 @@ export interface CuriosityItem {
   title: string;
   subtitle: string;
   summary: string;
+  cardStat?: CardStat;
   featuredArticles?: FeaturedArticle[];
   details?: {
     whatItDoes: string;
@@ -374,10 +431,14 @@ export const CURIOSITY_ITEMS: CuriosityItem[] = [
     subtitle: 'Spotify · Airbnb · boAt / Boult / Noise',
     summary:
       'Independent product teardowns examining marketplace trust, freemium unit economics, consumer audio positioning, and strategic trade-offs.',
+    cardStat: {
+      value: '291+',
+      label: 'total blog views',
+    },
     featuredArticles: [
       {
         title: 'boAt vs Noise vs Boult comparison',
-        badge: 'Most viewed',
+        badge: '53+ article views',
         ctaLabel: 'Read this article',
         url: 'https://productandperspective.blogspot.com/2026/06/what-comparing-boat-noise-and-boult.html',
       },
@@ -403,10 +464,14 @@ export const CURIOSITY_ITEMS: CuriosityItem[] = [
     subtitle: 'Learning and writing in public',
     summary:
       'Technical notes and build reflections documenting API workflows, architecture decisions, and implementation lessons.',
+    cardStat: {
+      value: '400+',
+      label: 'total views',
+    },
     featuredArticles: [
       {
         title: 'Mindspace logo exploration',
-        badge: '200 views',
+        badge: '200+ views',
         ctaLabel: 'Read this article',
         url: 'https://dev.to/harshika_gahlot_06a853c7e/mindspace-part-2-turning-confusion-to-clarity-into-a-logo-concep-2km8',
       },

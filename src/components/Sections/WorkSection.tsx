@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MonitorPlay } from 'lucide-react';
 import {
-  SPOTIFY_PROBLEM_STATEMENT,
-  SPOTIFY_SUPPORTING_TEXT,
+  SPOTIFY_CASE_TITLE,
+  SPOTIFY_LEAD_STATEMENT,
+  SPOTIFY_INTRO_PARAGRAPHS,
   SPOTIFY_HYPOTHESIS,
+  SPOTIFY_UNEXPECTED_TURN,
   SPOTIFY_PRIMARY_METRIC,
+  SPOTIFY_PROJECT_LINKS,
   SPOTIFY_CASE_CARDS,
   type SpotifyCardDetail,
 } from '../../data/portfolioData';
@@ -34,6 +37,23 @@ const Z_INDICES = [
 ];
 
 const EASE_CALM = [0.22, 1, 0.36, 1] as const;
+
+function FigmaMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M8.75 2.25H12v6.5H8.75a3.25 3.25 0 0 1 0-6.5Z" />
+      <path d="M12 2.25h3.25a3.25 3.25 0 1 1 0 6.5H12V2.25Z" />
+      <path d="M8.75 8.75H12v6.5H8.75a3.25 3.25 0 0 1 0-6.5Z" />
+      <circle cx="15.25" cy="12" r="3.25" />
+      <path d="M8.75 15.25H12v3.25a3.25 3.25 0 1 1-3.25-3.25Z" />
+    </svg>
+  );
+}
 
 export function WorkSection() {
   const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
@@ -117,46 +137,94 @@ export function WorkSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55, ease: EASE_CALM }}
-            className="lg:col-span-5 lg:sticky lg:top-28 space-y-6 max-w-[460px]"
+            className="lg:col-span-5 lg:sticky lg:top-24 space-y-4 max-w-[460px]"
           >
             <p className="text-xs font-semibold text-[#7348A8] uppercase tracking-wider">
-              Independent Case Study · Spotify
+              INDEPENDENT CASE STUDY · SPOTIFY
             </p>
 
-            <h2
-              id="work-statement-heading"
-              className="font-heading font-bold text-2xl sm:text-[1.75rem] lg:text-[1.95rem] leading-[1.26] tracking-[-0.02em] text-[#1A181F]"
-            >
-              &ldquo;{SPOTIFY_PROBLEM_STATEMENT}&rdquo;
-            </h2>
+            <div className="leading-[1.2]">
+              <h2
+                id="work-statement-heading"
+                className="inline font-heading font-bold text-2xl sm:text-[1.75rem] lg:text-[1.95rem] leading-[1.2] tracking-[-0.02em] text-[#1A181F]"
+              >
+                {SPOTIFY_CASE_TITLE}
+              </h2>
 
-            <p className="text-[15px] leading-[1.75] text-[#595463]">
-              {SPOTIFY_SUPPORTING_TEXT}
+              <nav
+                aria-label="Explore the project"
+                className="inline-flex items-center gap-2 ml-2.5 align-middle -translate-y-[2px]"
+              >
+                {SPOTIFY_PROJECT_LINKS.map((resource) => {
+                  const isFigma = resource.label.toLowerCase().includes('figma');
+                  return (
+                    <a
+                      key={resource.url}
+                      href={resource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${resource.label} (opens in a new tab)`}
+                      className="relative group inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-[#EBE3F7] border border-[#DCD0EE] hover:bg-[#3B1954] hover:border-[#3B1954] text-[#3B1954] hover:text-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B1954]"
+                    >
+                      {isFigma ? (
+                        <FigmaMark className="w-3.5 h-3.5 shrink-0" />
+                      ) : (
+                        <MonitorPlay className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      )}
+                      <ArrowUpRight
+                        className="w-3 h-3 opacity-80 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                      <span
+                        role="tooltip"
+                        className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-2.5 py-1 rounded-md bg-[#1A181F] text-white text-[11px] font-medium whitespace-nowrap shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-150 z-30"
+                      >
+                        {resource.label}
+                      </span>
+                    </a>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <p className="text-[15px] font-semibold leading-[1.55] text-[#1A181F]">
+              {SPOTIFY_LEAD_STATEMENT}
             </p>
 
-            <div className="pt-5 border-t border-[#E6E3EC] space-y-4">
+            <div className="space-y-2.5 text-[14px] leading-[1.65] text-[#595463]">
+              {SPOTIFY_INTRO_PARAGRAPHS.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+
+            <div className="pt-4 border-t border-[#E6E3EC] space-y-3.5">
               <div>
-                <p className="text-xs font-semibold text-[#3B1954] uppercase tracking-wider">
-                  Proposed Hypothesis
-                </p>
-                <p className="mt-1.5 text-sm leading-[1.7] text-[#1A181F]">
+                <h3 className="text-xs font-semibold text-[#3B1954] uppercase tracking-wider">
+                  THE INITIAL HYPOTHESIS
+                </h3>
+                <p className="mt-1 text-[13.5px] leading-[1.62] text-[#1A181F]">
                   {SPOTIFY_HYPOTHESIS}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs font-semibold text-[#3B1954] uppercase tracking-wider">
-                  Primary Evaluation Metric
+                <h3 className="text-xs font-semibold text-[#3B1954] uppercase tracking-wider">
+                  THE UNEXPECTED TURN
+                </h3>
+                <p className="mt-1 text-[13.5px] leading-[1.62] text-[#1A181F]">
+                  {SPOTIFY_UNEXPECTED_TURN}
                 </p>
-                <p className="mt-1.5 text-sm leading-[1.7] text-[#595463]">
+              </div>
+
+              <div className="pt-0.5">
+                <p className="text-xs leading-[1.55] text-[#595463]">
+                  <strong className="font-semibold text-[#1A181F]">
+                    Proposed success metric:
+                  </strong>{' '}
                   {SPOTIFY_PRIMARY_METRIC}
                 </p>
               </div>
             </div>
-
-            <p className="text-xs text-[#595463] pt-1">
-              Scroll to stack through all {SPOTIFY_CASE_CARDS.length} stages on the right, or click any card to read in full.
-            </p>
           </motion.div>
 
           {/* Right Column: Slimmer Uniform Cards Stacked at Alternating Left/Right Angles */}
@@ -207,7 +275,7 @@ export function WorkSection() {
                       <span
                         className={`text-xs font-semibold tabular-nums tracking-wider ${style.number}`}
                       >
-                        {card.number} / {String(SPOTIFY_CASE_CARDS.length).padStart(2, '0')}
+                        {card.number} / {card.stageLabel}
                       </span>
                       <span
                         aria-hidden="true"

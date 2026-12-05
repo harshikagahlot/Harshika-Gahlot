@@ -97,9 +97,19 @@ export function ProjectModal({ item, onClose }: ProjectModalProps) {
 
                   {item.featuredArticles && item.featuredArticles.length > 0 && (
                     <div className="pt-4 border-t border-[#E6E3EC] space-y-2.5">
-                      <h4 className="text-xs font-semibold text-[#3B1954] uppercase tracking-wider">
-                        Featured Articles
-                      </h4>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h4 className="text-xs font-semibold text-[#3B1954] uppercase tracking-wider">
+                          Featured Articles
+                        </h4>
+                        {item.cardStat && (
+                          <p className="text-xs text-[#595463]">
+                            <span className="font-heading font-semibold text-[#3B1954] tabular-nums">
+                              {item.cardStat.value}
+                            </span>{' '}
+                            {item.cardStat.label}
+                          </p>
+                        )}
+                      </div>
                       <div className="space-y-2">
                         {item.featuredArticles.map((article) => (
                           <a

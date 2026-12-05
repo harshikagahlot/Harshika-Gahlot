@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, FileText, X } from 'lucide-react';
 import type { SpotifyCardDetail } from '../data/portfolioData';
 import { startSmoothScroll, stopSmoothScroll } from '../utils/scroll';
 
@@ -104,7 +104,7 @@ export function CaseStudyModal({
                 >
                   <div>
                     <p className="text-xs font-semibold text-[#7348A8] tabular-nums tracking-wider uppercase">
-                      {card.number} · Independent Spotify Case Study
+                      {card.number} / {card.stageLabel} · Independent Spotify Case Study
                     </p>
                     <h3
                       id="case-modal-title"
@@ -115,6 +115,28 @@ export function CaseStudyModal({
                     <p className="mt-2 text-sm leading-relaxed text-[#595463]">
                       {card.shortDescription}
                     </p>
+
+                    {card.resourceLinks && card.resourceLinks.length > 0 && (
+                      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+                        {card.resourceLinks.map((resource, idx) => (
+                          <span key={resource.url} className="inline-flex items-center gap-3">
+                            {idx > 0 && (
+                              <span aria-hidden="true" className="text-[#DCD0EE] select-none">
+                                ·
+                              </span>
+                            )}
+                            <a
+                              href={resource.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-medium text-[#3B1954] hover:text-[#2A103D] underline underline-offset-4 decoration-[#DCD0EE] hover:decoration-[#3B1954] transition-colors whitespace-nowrap"
+                            >
+                              {resource.label}
+                            </a>
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="divide-y divide-[#E6E3EC] border-t border-[#E6E3EC]">
@@ -145,6 +167,76 @@ export function CaseStudyModal({
                             ))}
                           </ul>
                         )}
+
+                        {section.comparisonTable && (
+                          <div className="mt-3 rounded-xl border border-[#E6E3EC] overflow-hidden">
+                            <table className="w-full text-left border-collapse">
+                              <thead>
+                                <tr className="bg-[#F6F2FB] border-b border-[#E6E3EC]">
+                                  <th
+                                    scope="col"
+                                    className="w-1/2 px-3.5 py-2.5 text-xs font-semibold text-[#3B1954] align-top"
+                                  >
+                                    {section.comparisonTable.leftHeader}
+                                  </th>
+                                  <th
+                                    scope="col"
+                                    className="w-1/2 px-3.5 py-2.5 text-xs font-semibold text-[#3B1954] border-l border-[#E6E3EC] align-top"
+                                  >
+                                    {section.comparisonTable.rightHeader}
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-[#E6E3EC]">
+                                {section.comparisonTable.rows.map((row, idx) => (
+                                  <tr key={idx} className="bg-white">
+                                    <td className="px-3.5 py-3 text-[13.5px] sm:text-sm leading-[1.6] text-[#1A181F] align-top">
+                                      {row.left}
+                                    </td>
+                                    <td className="px-3.5 py-3 text-[13.5px] sm:text-sm leading-[1.6] text-[#595463] border-l border-[#E6E3EC] align-top">
+                                      {row.right}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+
+                        {section.numberedItems && section.numberedItems.length > 0 && (
+                          <ol className="space-y-2.5 text-[15px] leading-[1.7] text-[#1A181F]">
+                            {section.numberedItems.map((item, idx) => (
+                              <li key={idx} className="flex items-start gap-2.5">
+                                <span className="text-xs font-semibold tabular-nums text-[#7348A8] mt-1 shrink-0">
+                                  {idx + 1}.
+                                </span>
+                                <span>
+                                  <strong className="font-semibold text-[#1A181F]">
+                                    {item.label}
+                                  </strong>{' '}
+                                  {item.text}
+                                </span>
+                              </li>
+                            ))}
+                          </ol>
+                        )}
+
+                        {section.trailingParagraphs?.map((paragraph, idx) => (
+                          <p
+                            key={`trailing-${idx}`}
+                            className="pt-1 text-[14px] leading-[1.7] text-[#595463]"
+                          >
+                            {paragraph}
+                          </p>
+                        ))}
+
+                        {section.emphasisCallout && (
+                          <div className="mt-1 rounded-xl bg-[#F6F2FB] border border-[#DCD0EE] border-l-4 border-l-[#3B1954] px-4 py-3.5 sm:px-5 sm:py-4">
+                            <p className="font-heading font-bold text-[15.5px] sm:text-base leading-[1.55] text-[#3B1954]">
+                              {section.emphasisCallout}
+                            </p>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -156,16 +248,23 @@ export function CaseStudyModal({
                       <span>{card.notionNote}</span>
                     </div>
 
-                    {card.notionUrl && (
+                    {card.notionUrl ? (
                       <a
                         href={card.notionUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#3B1954] text-white text-xs font-medium hover:bg-[#2A103D] transition-colors shrink-0"
+                        className="text-xs font-medium text-[#3B1954] hover:text-[#2A103D] underline underline-offset-4 decoration-[#DCD0EE] hover:decoration-[#3B1954] transition-colors shrink-0"
                       >
-                        <span>Open Notion Notes</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        {card.notionLinkLabel ?? 'Explore the detailed research →'}
                       </a>
+                    ) : (
+                      <span
+                        aria-disabled="true"
+                        title="Notion section link pending"
+                        className="text-xs font-medium text-[#595463]/75 shrink-0"
+                      >
+                        {card.notionLinkLabel ?? 'Explore the detailed research →'}
+                      </span>
                     )}
                   </div>
                 </motion.div>

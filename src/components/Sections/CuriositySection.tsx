@@ -30,6 +30,8 @@ const CARD_TONES = [
       'bg-[#F6F2FB] border-[#E6E3EC] hover:border-[#9B72CF] text-[#1A181F]',
     featuredBadge: 'bg-[#3B1954] text-white',
     featuredCta: 'text-[#3B1954]',
+    statRow: 'bg-[#F6F2FB] border-[#E6E3EC] text-[#595463]',
+    statValue: 'text-[#3B1954]',
   },
   {
     container:
@@ -43,6 +45,8 @@ const CARD_TONES = [
       'bg-white/80 border-[#DCD0EE] hover:border-[#9B72CF] hover:bg-white text-[#1A181F]',
     featuredBadge: 'bg-[#3B1954] text-white',
     featuredCta: 'text-[#3B1954]',
+    statRow: 'bg-white/80 border-[#DCD0EE] text-[#595463]',
+    statValue: 'text-[#3B1954]',
   },
   {
     container:
@@ -56,6 +60,8 @@ const CARD_TONES = [
       'bg-white/12 border-white/20 hover:bg-white/20 hover:border-white/40 text-white',
     featuredBadge: 'bg-white text-[#3B1954]',
     featuredCta: 'text-[#EBE3F7]',
+    statRow: 'bg-white/12 border-white/20 text-white/90',
+    statValue: 'text-white',
   },
   {
     container:
@@ -69,6 +75,8 @@ const CARD_TONES = [
       'bg-white/10 border-white/20 hover:bg-white/18 text-white',
     featuredBadge: 'bg-white text-[#3B1954]',
     featuredCta: 'text-[#EBE3F7]',
+    statRow: 'bg-white/10 border-white/20 text-[#EBE3F7]',
+    statValue: 'text-white',
   },
   {
     container:
@@ -82,6 +90,8 @@ const CARD_TONES = [
       'bg-[#F6F2FB] border-[#E6E3EC] hover:border-[#9B72CF] text-[#1A181F]',
     featuredBadge: 'bg-[#3B1954] text-white',
     featuredCta: 'text-[#3B1954]',
+    statRow: 'bg-[#F6F2FB] border-[#E6E3EC] text-[#595463]',
+    statValue: 'text-[#3B1954]',
   },
 ];
 
@@ -253,7 +263,7 @@ export function CuriositySection() {
                       viewport={{ once: true, amount: 0.2 }}
                       transition={{ duration: 0.38, ease: EASE_CALM }}
                       className={`group w-full min-h-[224px] ${
-                        item.featuredArticles?.length ? 'sm:min-h-[248px]' : 'sm:h-[248px]'
+                        item.cardStat || item.featuredArticles?.length ? 'sm:min-h-[248px]' : 'sm:h-[248px]'
                       } rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-2.5 cursor-pointer transition-[background-color,border-color,box-shadow,color] duration-300 ${tone.container}`}
                     >
                       <div className="space-y-1.5">
@@ -296,9 +306,24 @@ export function CuriositySection() {
                         </p>
                       </div>
 
-                      {item.featuredArticles && item.featuredArticles.length > 0 && (
+                      {(item.cardStat || (item.featuredArticles && item.featuredArticles.length > 0)) && (
                         <div className="space-y-1.5 pt-0.5">
-                          {item.featuredArticles.map((article) => (
+                          {item.cardStat && (
+                            <div
+                              className={`flex items-baseline gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] ${tone.statRow}`}
+                            >
+                              <span
+                                className={`font-heading font-semibold text-[12px] tabular-nums shrink-0 ${tone.statValue}`}
+                              >
+                                {item.cardStat.value}
+                              </span>
+                              <span className="font-medium leading-snug">
+                                {item.cardStat.label}
+                              </span>
+                            </div>
+                          )}
+
+                          {item.featuredArticles?.map((article) => (
                             <a
                               key={article.url}
                               href={article.url}
