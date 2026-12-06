@@ -17,31 +17,37 @@ export const EXTERNAL_LINKS = {
   productBlog: 'https://productandperspective.blogspot.com/',
   devCommunity: 'https://dev.to/harshika_gahlot_06a853c7e',
   // Resume image served from public/assets/aistudio
-  resumeUrl: '/assets/aistudio/Harshika_Gahlot_Resume__1___1__afa3b465.png',
+  resumeUrl: '/assets/aistudio/Harshika_Gahlot_Resume_Updated_67164bcd.png',
 };
 
 export interface HeroHighlight {
   value: string;
   description: string;
   compactValue?: boolean;
+  sectionId?: string;
+  href?: string;
 }
 
 export const HERO_HIGHLIGHTS: HeroHighlight[] = [
   {
-    value: '291+',
-    description: 'Total views across Product & Perspective blog posts',
+    value: '01',
+    description: 'Case Study',
+    sectionId: 'work',
   },
   {
-    value: '400+',
-    description: 'Total views across DEV Community articles',
+    value: '01',
+    description: 'Interactive Prototype',
+    href: 'https://ai-music-discovery-teal.vercel.app/',
   },
   {
-    value: '200+',
-    description: 'Views on Mindspace logo exploration (DEV Community)',
+    value: '04',
+    description: 'User Interviews',
+    href: 'https://app.notion.com/p/42d94bf2358281c0b663f894ac269194',
   },
   {
-    value: '53+',
-    description: 'Views on boAt vs Noise vs Boult on Product & Perspective',
+    value: '04',
+    description: 'Prototype Testers',
+    href: 'https://app.notion.com/p/42d94bf235828159bfd7d2d164bd7abd',
   },
 ];
 

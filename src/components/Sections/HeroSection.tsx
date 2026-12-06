@@ -259,7 +259,7 @@ export function HeroSection() {
 
               {/* Compact Numerical Highlights beside Name — glides out cleanly with the quote on scroll */}
               <motion.aside
-                aria-label="Writing and exploration highlights"
+                aria-label="Product work highlights"
                 style={
                   animateDesktop
                     ? { opacity: quoteOpacity, y: quoteY }
@@ -275,26 +275,66 @@ export function HeroSection() {
                   transition={{ duration: 0.65, delay: 0.24, ease: EASE_CALM }}
                 >
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7348A8]">
-                    Writing &amp; Explorations
+                    PRODUCT WORK
                   </p>
-                  <dl className="mt-4 grid grid-cols-2 gap-x-6 sm:gap-x-7 gap-y-4 sm:gap-y-5">
-                    {HERO_HIGHLIGHTS.map((item) => (
-                      <div key={item.description} className="space-y-1">
-                        <dt
-                          className={`font-heading text-[#3B1954] tracking-[-0.025em] ${
-                            item.compactValue
-                              ? 'font-bold text-[1.05rem] sm:text-[1.15rem] leading-[1.2] pt-1'
-                              : 'font-extrabold text-[1.55rem] sm:text-[1.8rem] leading-none tabular-nums'
-                          }`}
+                  <div className="mt-4 grid grid-cols-2 gap-x-6 sm:gap-x-7 gap-y-4 sm:gap-y-5">
+                    {HERO_HIGHLIGHTS.map((item) => {
+                      const tileClass =
+                        'group block rounded-lg -m-2 p-2 transition-colors hover:bg-[#F6F2FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B1954] cursor-pointer';
+                      const inner = (
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-1.5">
+                            <p
+                              className={`font-heading text-[#3B1954] tracking-[-0.025em] ${
+                                item.compactValue
+                                  ? 'font-bold text-[1.05rem] sm:text-[1.15rem] leading-[1.2] pt-1'
+                                  : 'font-extrabold text-[1.55rem] sm:text-[1.8rem] leading-none tabular-nums'
+                              }`}
+                            >
+                              {item.value}
+                            </p>
+                            <ArrowUpRight
+                              className="w-3.5 h-3.5 text-[#9B72CF] group-hover:text-[#3B1954] transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <p className="text-[11.5px] sm:text-xs leading-[1.45] text-[#595463] group-hover:text-[#3B1954] transition-colors">
+                            {item.description}
+                          </p>
+                        </div>
+                      );
+
+                      if (item.sectionId) {
+                        return (
+                          <a
+                            key={item.description}
+                            href={`#${item.sectionId}`}
+                            tabIndex={animateDesktop && stageTwoActive ? -1 : 0}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              scrollToSection(item.sectionId!);
+                            }}
+                            className={tileClass}
+                          >
+                            {inner}
+                          </a>
+                        );
+                      }
+
+                      return (
+                        <a
+                          key={item.description}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={animateDesktop && stageTwoActive ? -1 : 0}
+                          className={tileClass}
                         >
-                          {item.value}
-                        </dt>
-                        <dd className="text-[11.5px] sm:text-xs leading-[1.45] text-[#595463]">
-                          {item.description}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                          {inner}
+                        </a>
+                      );
+                    })}
+                  </div>
                 </motion.div>
               </motion.aside>
             </div>
